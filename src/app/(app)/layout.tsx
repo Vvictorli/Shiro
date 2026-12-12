@@ -59,11 +59,6 @@ export const generateMetadata = async (): Promise<Metadata> => {
     keywords: seo.keywords?.join(',') || '',
     icons: [
       {
-        url: config.site.favicon,
-        type: 'image/svg+xml',
-        sizes: 'any',
-      },
-      {
         rel: 'icon',
         type: 'image/svg+xml',
         url: config.site.favicon,
@@ -162,18 +157,6 @@ export default async function RootLayout(props: PropsWithChildren) {
           <AccentColorStyleInjector color={themeConfig.config.color} />
           <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 
-          <link
-            rel="shortcut icon"
-            href={themeConfig.config.site.faviconDark}
-            type="image/x-icon"
-            media="(prefers-color-scheme: dark)"
-          />
-          <link
-            rel="shortcut icon"
-            href={themeConfig.config.site.favicon}
-            type="image/x-icon"
-            media="(prefers-color-scheme: light)"
-          />
           <ScriptInjectProvider />
         </head>
         <body

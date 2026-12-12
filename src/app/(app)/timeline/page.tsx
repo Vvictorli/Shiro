@@ -83,7 +83,7 @@ export default function TimelinePage() {
     note: TimelineType.Note,
   }[type]
 
-  const { data, refetch } = useQuery<TimelineData>({
+  const { data } = useQuery<TimelineData>({
     queryKey: ['timeline', nextType, year],
     queryFn: async ({ queryKey }) => {
       const [, nextType, year] = queryKey as [string, TimelineType, string]
@@ -94,12 +94,8 @@ export default function TimelinePage() {
         })
         .then((res) => res.data)
     },
-    enabled: !!nextType,
+    staleTime: 60_000,
   })
-
-  useEffect(() => {
-    refetch()
-  }, [nextType])
 
   useJumpTo()
 
